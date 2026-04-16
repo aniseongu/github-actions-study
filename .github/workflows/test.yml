@@ -8,11 +8,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # 1. 테스트용 파일 만들기
       - name: Create a Sample File
-        run: echo "성우야, 드디어 깃허브 로봇이 배달 성공했어! (성공 시각: $(date))" > success.txt
+        run: echo "Github Actions Test Success" > success.txt
 
-      # 2. 구글 드라이브로 업로드 (검증된 액션으로 교체)
       - name: Upload to Google Drive
         uses: adityak74/google-drive-upload-git-action@main
         with:
