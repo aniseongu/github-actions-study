@@ -1,0 +1,14 @@
+name: Seongu's First Action
+on: [push] # 코드를 push할 때마다 실행해라!
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run a simple script
+        run: |
+          echo "성우야, 첫 번째 액션이 성공적으로 돌아갔어!"
+          echo "현재 시각: $(date)"
