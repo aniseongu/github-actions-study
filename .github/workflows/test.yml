@@ -1,14 +1,22 @@
-name: Seongu's First Action
-on: [push] # 코드를 push할 때마다 실행해라!
+name: Upload to Google Drive
+on: [push]
 
 jobs:
-  build:
+  upload:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Run a simple script
-        run: |
-          echo "성우야, 첫 번째 액션이 성공적으로 돌아갔어!"
-          echo "현재 시각: $(date)"
+      # 1. 테스트용 파일 만들기
+      - name: Create a Sample File
+        run: echo "성우야, 깃허브 로봇이 구글 드라이브에 파일을 배달 완료했어! (2026-04-17)" > success.txt
+
+      # 2. 구글 드라이브로 업로드
+      - name: Upload to Google Drive
+        uses: J0rdan-m/google-drive-upload-git-action@v0.1.1
+        with:
+          credentials: ${{ secrets.GDRIVE_CREDENTIALS }}
+          filename: "success.txt"
+          folderId: ${{ secrets.FOLDER_ID }}
+          overwrite: "true"
